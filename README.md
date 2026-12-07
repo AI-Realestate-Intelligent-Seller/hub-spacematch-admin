@@ -8,9 +8,16 @@ A standalone React and Vite admin panel for the SpaceMatch Hub API.
 2. Run the backend in development mode for local sign-in. It trusts `http://localhost:5174`, `http://127.0.0.1:5174`, and `http://[::1]:5174`. Add any custom URL, including `http://localhost:4174` for Vite preview, to the backend's comma-separated `CORS_ORIGINS` value and restart the backend.
 3. Run `npm ci` and `npm run dev` in `admin/` using Node 22. Open `http://localhost:5174` and sign in with an active, verified administrator account from the existing backend.
 
-The Vite proxy forwards `/api/v1` to the backend. Copy `.env.example` to `.env.local` if you need to change the proxy target. For production, run `npm run build`, serve `dist/` with an SPA fallback, proxy `/api/v1` to the Hub API on the admin origin, and add that origin to the backend's trusted origins. The optional `VITE_API_URL` override requires compatible cross-origin cookie configuration.
+The Vite proxy forwards `/api/v1` to the backend. Copy `.env.example` to `.env.local` if you need to change the proxy target. The optional `VITE_API_URL` override requires compatible cross-origin cookie configuration.
 
 Admin requests send `X-SpaceMatch-Client: admin` so the backend uses the admin session cookie. Preserve this header through any API proxy. The Hub frontend uses its own session cookie, so both apps can be open on the same hostname with different accounts.
+
+## Vercel deployment
+
+- Import the standalone admin repository and leave the Root Directory at its repository root. If you deploy from a repository containing multiple apps, set Root Directory to `admin`.
+- Use the Vite preset and Node.js 22. The committed `vercel.json` uses `npm ci`, runs `npm run build`, and serves `dist`. It forwards `/api/v1` to `https://hub-spacematch-backend.vercel.app` and serves the SPA for direct links such as `/sign-in`.
+- Leave `VITE_API_URL` and `API_PROXY_TARGET` unset on the Admin Vercel project. The rewrite keeps browser requests on the Admin origin. Database, Redis, and authentication secrets belong to the backend project.
+- Deploy the backend with the Admin trusted origin before deploying the updated Admin. The backend includes `https://hub-spacematch-admin.vercel.app` in production. For a different hostname, add its exact origin to the backend project's `CORS_ORIGINS` without removing existing entries, then redeploy the backend.
 
 ## Structure
 
