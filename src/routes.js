@@ -13,6 +13,7 @@ export const routes = {
   logins: '/logins',
   invitations: '/invitations',
   announcements: '/announcements',
+  notifications: '/notifications',
   feedback: '/feedback',
   adoption: '/adoption',
   adOrders: '/ad-orders',

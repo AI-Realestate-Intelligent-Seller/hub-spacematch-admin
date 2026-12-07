@@ -28,6 +28,7 @@ const EmailTemplatesPage = lazy(() => import('./pages/EmailTemplatesPage'));
 const VendorsPage = lazy(() => import('./pages/VendorsPage'));
 const CommissionBuildingsPage = lazy(() => import('./pages/CommissionBuildingsPage'));
 const GrowthScorePage = lazy(() => import('./pages/GrowthScorePage'));
+const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
 const LearningPage = lazy(() => import('./pages/LearningPage'));
 
 export default function App() {
@@ -57,6 +58,7 @@ export default function App() {
         <Route path={routes.vendors} element={<VendorsPage />} />
         <Route path={routes.buildings} element={<CommissionBuildingsPage />} />
         <Route path={routes.growthScore} element={<GrowthScorePage />} />
+        <Route path={routes.notifications} element={<NotificationsPage />} />
         <Route path={routes.learning} element={<LearningPage />} />
         <Route path={routes.settings} element={<SettingsPage />} />
         <Route path="*" element={<NotFoundPage />} />
